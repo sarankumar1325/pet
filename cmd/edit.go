@@ -57,7 +57,7 @@ func edit(cmd *cobra.Command, args []string) (err error) {
 	}
 
 	// sync snippet file
-	if config.Conf.Gist.AutoSync {
+	if petSync.AutoSyncEnabled() {
 		return petSync.AutoSync(snippetFilePath)
 	}
 

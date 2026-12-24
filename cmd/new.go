@@ -167,7 +167,7 @@ func createAndEditSnippet(newSnippet snippet.SnippetInfo, snippets snippet.Snipp
 		return err
 	}
 
-	if config.Conf.Gist.AutoSync {
+	if petSync.AutoSyncEnabled() {
 		return petSync.AutoSync(snippetFilePath)
 	}
 
@@ -279,7 +279,7 @@ func _new(in io.ReadCloser, out io.Writer, args []string) (err error) {
 		return err
 	}
 
-	if config.Conf.Gist.AutoSync {
+	if petSync.AutoSyncEnabled() {
 		filePath, err := path.NewAbsolutePath(filename)
 		if err != nil {
 			return err

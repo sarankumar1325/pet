@@ -23,6 +23,23 @@ type Snippet struct {
 	UpdatedAt time.Time
 }
 
+// AutoSyncEnabled reports whether auto_sync is set for the configured backend
+func AutoSyncEnabled() bool {
+	// auto_sync in [Gist] has always applied to every backend
+	if config.Conf.Gist.AutoSync {
+		return true
+	}
+
+	switch config.Conf.General.Backend {
+	case "gitlab":
+		return config.Conf.GitLab.AutoSync
+	case "ghe":
+		return config.Conf.GHEGist.AutoSync
+	default:
+		return false
+	}
+}
+
 // AutoSync syncs snippets automatically
 func AutoSync(filePath path.AbsolutePath) error {
 	client, err := NewSyncClient()
