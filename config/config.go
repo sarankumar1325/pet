@@ -115,6 +115,7 @@ func (cfg *Config) Load(filePath path.AbsolutePath) error {
 	if err != nil {
 		return err
 	}
+	defer f.Close()
 
 	dir, err := GetDefaultConfigDir()
 	if err != nil {
@@ -122,10 +123,12 @@ func (cfg *Config) Load(filePath path.AbsolutePath) error {
 	}
 
 	cfg.General.SnippetFile = filepath.Join(dir, "snippet.toml")
-	_, err = os.Create(cfg.General.SnippetFile)
+	// The snippet file can exist without a config file, so do not truncate it
+	snippetFile, err := os.OpenFile(cfg.General.SnippetFile, os.O_RDWR|os.O_CREATE, 0o666)
 	if err != nil {
 		return errors.Wrap(err, "Failed to create a snippet file")
 	}
+	defer snippetFile.Close()
 
 	cfg.General.Editor = os.Getenv("EDITOR")
 	if cfg.General.Editor == "" && runtime.GOOS != "windows" {
